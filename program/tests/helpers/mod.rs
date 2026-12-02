@@ -11,7 +11,7 @@ use {
         program_pack::Pack,
         pubkey::Pubkey,
     },
-    solana_program_test::{processor, BanksClient, ProgramTest, ProgramTestContext},
+    solana_program_test::{BanksClient, ProgramTest, ProgramTestContext},
     solana_sdk::{
         account::{Account as SolanaAccount, ReadableAccount},
         clock::{Clock, Epoch},
@@ -32,7 +32,6 @@ use {
         find_withdraw_authority_program_address, id,
         inline_mpl_token_metadata::{self, pda::find_metadata_account},
         instruction, minimum_delegation,
-        processor::Processor,
         state::{self, FeeType, FutureEpoch, StakePool, ValidatorList},
         MAX_VALIDATORS_TO_UPDATE, MINIMUM_RESERVE_LAMPORTS,
     },
@@ -53,14 +52,14 @@ pub const STAKE_ACCOUNT_RENT_EXEMPTION: u64 = 2_282_880;
 const ACCOUNT_RENT_EXEMPTION: u64 = 1_000_000_000; // go with something big to be safe
 
 pub fn program_test() -> ProgramTest {
-    let mut program_test = ProgramTest::new("spl_stake_pool", id(), processor!(Processor::process));
+    let mut program_test = ProgramTest::new("spl_stake_pool", id(), None);
     program_test.add_program("solana_stake_program", stake::program::id(), None);
     program_test
 }
 
 pub fn program_test_with_metadata_program() -> ProgramTest {
     let mut program_test = ProgramTest::default();
-    program_test.add_program("spl_stake_pool", id(), processor!(Processor::process));
+    program_test.add_program("spl_stake_pool", id(), None);
     program_test.add_program("mpl_token_metadata", inline_mpl_token_metadata::id(), None);
     program_test.add_program("solana_stake_program", stake::program::id(), None);
     program_test
